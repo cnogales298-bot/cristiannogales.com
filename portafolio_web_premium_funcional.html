@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristian Nogales | Diseñador Gráfico</title>
+<meta name="description" content="Portafolio profesional de Cristian Nogales. Branding, flyers y contenido digital que vende.">
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#050010;color:white;overflow-x:hidden;}
+#loader{position:fixed;width:100%;height:100vh;background:#000;display:flex;justify-content:center;align-items:center;z-index:9999;font-size:30px;letter-spacing:3px;}
+nav{position:fixed;width:100%;top:0;display:flex;justify-content:space-between;padding:20px 60px;background:rgba(0,0,0,0.4);backdrop-filter:blur(10px);z-index:1000;}
+nav a{color:white;text-decoration:none;margin:0 15px;opacity:0.7;}
+nav a:hover{opacity:1;}
+.hero{height:100vh;display:flex;align-items:center;justify-content:space-between;padding:0 80px;}
+.hero h1{font-size:90px;background:linear-gradient(90deg,#fff,#9333ea);-webkit-background-clip:text;color:transparent;}
+.hero p{margin:20px 0;opacity:0.8;}
+.btn{padding:12px 25px;border-radius:30px;text-decoration:none;color:white;margin-right:10px;transition:0.3s;}
+.primary{background:linear-gradient(90deg,#9333ea,#c084fc);}
+.secondary{border:1px solid #9333ea;}
+.btn:hover{transform:scale(1.1);box-shadow:0 0 20px #9333ea;}
+.hero img{width:420px;animation:float 4s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);} }
+.reveal{opacity:0;transform:translateY(60px);transition:1s;}
+.reveal.active{opacity:1;transform:translateY(0);}
+.section{padding:100px 80px;}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.card{padding:30px;background:rgba(255,255,255,0.05);border-radius:20px;transition:0.4s;}
+.card:hover{transform:scale(1.1);background:linear-gradient(135deg,#9333ea,#4c1d95);}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;}
+.project{height:220px;border-radius:20px;overflow:hidden;position:relative;cursor:pointer;}
+.project img{width:100%;height:100%;object-fit:cover;transition:0.4s;}
+.project:hover img{transform:scale(1.2) rotate(2deg);filter:brightness(0.5);}
+.project span{position:absolute;bottom:20px;left:20px;font-weight:bold;font-size:20px;}
+.cursor{width:20px;height:20px;border:2px solid #9333ea;border-radius:50%;position:fixed;pointer-events:none;transform:translate(-50%,-50%);}
+.cta{margin:80px;padding:50px;border-radius:20px;background:linear-gradient(90deg,#9333ea,#6d28d9);display:flex;justify-content:space-between;align-items:center;}
+form{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+input,textarea{padding:10px;border:none;border-radius:10px;}
+button{cursor:pointer;}
+footer{text-align:center;padding:30px;opacity:0.6;}
+</style>
+</head>
+
+<body>
+
+<div id="loader">CARGANDO...</div>
+<div class="cursor" id="cursor"></div>
+
+<nav>
+<div><b>CRISTIAN NOGALES</b></div>
+<div>
+<a href="#inicio">Inicio</a>
+<a href="#servicios">Servicios</a>
+<a href="#trabajos">Trabajos</a>
+<a href="#contacto">Contacto</a>
+</div>
+</nav>
+
+<section id="inicio" class="hero">
+<div>
+<h1>PORTAFOLIO</h1>
+<p>Diseño que impacta y vende.</p>
+<a href="#trabajos" class="btn primary">Ver trabajos</a>
+<a href="cv.pdf" download class="btn secondary">Descargar CV</a>
+</div>
+<img src="tu-foto.png">
+</section>
+
+<section id="servicios" class="section reveal">
+<h2>Servicios</h2>
+<div class="services">
+<div class="card">Diseño Gráfico</div>
+<div class="card">Video Edición</div>
+<div class="card">Branding</div>
+</div>
+</section>
+
+<section id="trabajos" class="section reveal">
+<h2>Proyectos</h2>
+<div class="projects">
+<div class="project" onclick="go('p1.html')"><img src="img1.jpg"><span>Proyecto 1</span></div>
+<div class="project" onclick="go('p2.html')"><img src="img2.jpg"><span>Proyecto 2</span></div>
+<div class="project" onclick="go('p3.html')"><img src="img3.jpg"><span>Proyecto 3</span></div>
+<div class="project" onclick="go('p4.html')"><img src="img4.jpg"><span>Proyecto 4</span></div>
+</div>
+</section>
+
+<section id="contacto" class="section reveal">
+<h2>Contacto</h2>
+<form action="https://formspree.io/f/tu_codigo" method="POST">
+<input type="text" name="nombre" placeholder="Tu nombre" required>
+<input type="email" name="email" placeholder="Tu email" required>
+<textarea name="mensaje" placeholder="Tu mensaje"></textarea>
+<button class="btn primary">Enviar mensaje</button>
+</form>
+</section>
+
+<div class="cta">
+<h2>¿Trabajamos juntos?</h2>
+<a href="https://wa.me/569XXXXXXXX" class="btn primary">WhatsApp</a>
+</div>
+
+<footer>© 2026 Cristian Nogales</footer>
+
+<script>
+window.onload=()=>{document.getElementById('loader').style.display='none';}
+window.addEventListener('scroll',()=>{
+document.querySelectorAll('.reveal').forEach(el=>{
+let top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-100){el.classList.add('active');}
+});
+});
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{
+cursor.style.top=e.clientY+'px';
+cursor.style.left=e.clientX+'px';
+});
+function go(url){window.location.href=url;}
+</script>
+
+</body>
+</html>
